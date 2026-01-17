@@ -1,0 +1,30 @@
+{% extends 'quiz_app/base.html' %}
+
+{% block content %}
+<div class="glass-card" style="text-align: center; max-width: 600px; margin: 0 auto;">
+    <h1 style="color: var(--primary); margin-bottom: 1rem;">Quiz Completed!</h1>
+    <p style="font-size: 1.2rem; margin-bottom: 2rem;">You've finished <strong>{{ result.quiz.title }}</strong></p>
+
+    <div
+        style="background: var(--glass); padding: 2rem; border-radius: 20px; border: 1px solid var(--glass-border); margin-bottom: 2rem;">
+        <h2 style="font-size: 3rem; margin-bottom: 0.5rem; color: var(--secondary);">{{ result.score }} / {{
+            result.total_questions }}</h2>
+        <p style="color: var(--text-muted);">Total Score</p>
+
+        <div
+            style="margin-top: 1.5rem; height: 10px; background: rgba(255,255,255,0.1); border-radius: 5px; overflow: hidden;">
+            <div
+                style="width: {% widthratio result.score result.total_questions 100 %}%; height: 100%; background: linear-gradient(to right, #6366f1, #ec4899);">
+            </div>
+        </div>
+        <p style="margin-top: 0.5rem; font-weight: 700;">{% widthratio result.score result.total_questions 100 %}%</p>
+    </div>
+
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="{% url 'index' %}" class="btn-action" style="text-decoration: none; display: inline-block;">Browse
+            Quizzes</a>
+        <a href="{% url 'dashboard' %}" class="btn-start"
+            style="text-decoration: none; width: auto; padding: 0.8rem 2rem;">Score History</a>
+    </div>
+</div>
+{% endblock %}

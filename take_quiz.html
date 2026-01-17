@@ -1,0 +1,50 @@
+{% extends 'quiz_app/base.html' %}
+
+{% block content %}
+<div id="timer">--:--</div>
+
+<div class="glass-card">
+    <h2 style="margin-bottom: 2rem; color: var(--primary);">{{ quiz.title }}</h2>
+    <form id="quiz-form" method="post">
+        {% csrf_token %}
+        {% for question in questions %}
+        <div class="question-container">
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;"><strong>Q{{ forloop.counter }}:</strong> {{ question.text
+                }}</p>
+            {% for choice in question.choices.all %}
+            <div style="position: relative;">
+                <input type="radio" name="question_{{ question.id }}" id="choice_{{ choice.id }}"
+                    value="{{ choice.id }}" style="display: none;" required>
+                <label for="choice_{{ choice.id }}" class="choice-label">
+                    {{ choice.text }}
+                </label>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn-action">Submit Quiz</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let timeLimit = parseInt("{{ quiz.time_limit }}") * 60;
+    const timerDisplay = document.getElementById('timer');
+    const form = document.getElementById('quiz-form');
+
+    const countdown = setInterval(() => {
+        let minutes = Math.floor(timeLimit / 60);
+        let seconds = timeLimit % 60;
+
+        timerDisplay.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+        if (timeLimit <= 0) {
+            clearInterval(countdown);
+            alert("Time's up! Your quiz will be submitted automatically.");
+            form.submit();
+        }
+        timeLimit--;
+    }, 1000);
+</script>
+{% endblock %}

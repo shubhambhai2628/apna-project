@@ -1,0 +1,27 @@
+{% extends 'quiz_app/base.html' %}
+
+{% block content %}
+<div class="hero">
+    <h1>Challenge Your Mind</h1>
+    <p>Premium MCQ Quizzes for every learner. Choose a topic and start now.</p>
+</div>
+
+<div class="quiz-grid">
+    {% for quiz in quizzes %}
+    <div class="glass-card quiz-card">
+        <span class="category-badge">{{ quiz.category.name }}</span>
+        <h3>{{ quiz.title }}</h3>
+        <p>{{ quiz.description|truncatewords:20 }}</p>
+        <div class="quiz-meta">
+            <span>⏱️ {{ quiz.time_limit }} min</span>
+            <span>❓ {{ quiz.total_questions }} Questons</span>
+        </div>
+        <a href="{% url 'take_quiz' quiz.id %}" class="btn-start">Start Quiz</a>
+    </div>
+    {% empty %}
+    <div class="glass-card" style="grid-column: 1/-1; text-align: center;">
+        <p>No quizzes available yet. Please check back later or contact admin.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'quiz_app/base.html' %}
+
+{% block content %}
+<div class="glass-card" style="max-width: 500px; margin: 0 auto;">
+    <h2 style="text-align: center; margin-bottom: 2rem;">{% if 'signup' in request.path %}Join QuizMaster{% else
+        %}Welcome Back{% endif %}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-action">
+            {% if 'signup' in request.path %}Create Account{% else %}Login Now{% endif %}
+        </button>
+    </form>
+    <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted);">
+        {% if 'signup' in request.path %}
+        Already have an account? <a href="{% url 'login' %}" style="color: var(--primary);">Login</a>
+        {% else %}
+        New here? <a href="{% url 'signup' %}" style="color: var(--primary);">Sign Up</a>
+        {% endif %}
+    </p>
+</div>
+{% endblock %}
